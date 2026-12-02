@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<link rel="icon" type="image/png" href="/logo.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<script>
+			(function () {
+				var bgMap = {
+					dark: '#070707',
+					vscode: '#1e1e1e',
+					terminal: '#191a1b',
+					light: '#ffffff',
+					vesper: '#ffffff',
+				};
+				var fgMap = {
+					dark: '#ffffff',
+					vscode: '#d4d4d4',
+					terminal: '#e7eae0',
+					light: '#1e1e1e',
+					vesper: '#000000',
+				};
+				var accentMap = {
+					dark: '#3b7bf5',
+					vscode: '#007acc',
+					terminal: '#79a617',
+					light: '#3b7bf5',
+					vesper: '#fb7100',
+				};
+				var theme = 'dark';
+				try {
+					var saved = localStorage.getItem('bat:theme:v1');
+					if (saved && bgMap[saved]) theme = saved;
+				} catch (e) {}
+				var root = document.documentElement;
+				root.dataset.theme = theme;
+				root.style.backgroundColor = bgMap[theme];
+				root.style.setProperty('--boot-bg', bgMap[theme]);
+				root.style.setProperty('--boot-fg', fgMap[theme]);
+				root.style.setProperty('--boot-accent', accentMap[theme]);
+			})();
+		</script>
+		<style>
+			html,
+			body {
+				margin: 0;
+				height: 100%;
+				background-color: var(--boot-bg, #070707);
+			}
+			#app-boot-loader {
+				position: fixed;
+				inset: 0;
+				z-index: 9999;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: center;
+				gap: 12px;
+				background-color: var(--boot-bg, #070707);
+				color: var(--boot-fg, #ffffff);
+				font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+				transition:
+					opacity 0.24s ease,
+					visibility 0.24s ease;
+			}
+			#app-boot-loader.is-hidden {
+				opacity: 0;
+				visibility: hidden;
+				pointer-events: none;
+			}
+			.boot-spinner {
+				width: 28px;
+				height: 28px;
+				border-radius: 50%;
+				border: 2.5px solid rgba(255, 255, 255, 0.12);
+				border-top-color: var(--boot-accent, #3b7bf5);
+				animation: bootSpin 0.75s linear infinite;
+			}
+			:root[data-theme='light'] .boot-spinner,
+			:root[data-theme='vesper'] .boot-spinner {
+				border-color: rgba(0, 0, 0, 0.12);
+				border-top-color: var(--boot-accent, #3b7bf5);
+			}
+			.boot-label {
+				font-size: 13px;
+				font-weight: 500;
+				letter-spacing: 0.02em;
+				opacity: 0.78;
+			}
+			@keyframes bootSpin {
+				to {
+					transform: rotate(360deg);
+				}
+			}
+		</style>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<title>bat</title>
+	</head>
+
+	<body>
+		<div id="app-boot-loader" aria-label="Loading bat">
+			<div class="boot-spinner" aria-hidden="true"></div>
+			<span class="boot-label" id="app-boot-label">Loading...</span>
+		</div>
+		<script>
+			(function () {
+				var bootLabels = {
+					en: 'Loading...',
+					ru: 'Загрузка...',
+					de: 'Wird geladen...',
+					es: 'Cargando...',
+					fr: 'Chargement...',
+					zh: '加载中...',
+				};
+				try {
+					var lang = localStorage.getItem('bat:lang:v1') || 'en';
+					var labelEl = document.getElementById('app-boot-label');
+					if (labelEl && bootLabels[lang]) {
+						labelEl.textContent = bootLabels[lang];
+					}
+					document.documentElement.lang = lang;
+				} catch (e) {}
+			})();
+		</script>
+		<script>
+			(function () {
+				function revealWindow() {
+					try {
+						if (
+							window.__TAURI_INTERNALS__ &&
+							typeof window.__TAURI_INTERNALS__.invoke === 'function'
+						) {
+							window.__TAURI_INTERNALS__.invoke('show_main_window');
+						}
+					} catch (e) {}
+				}
+				if (typeof window.requestAnimationFrame === 'function') {
+					window.requestAnimationFrame(function () {
+						window.requestAnimationFrame(revealWindow);
+					});
+				} else {
+					revealWindow();
+				}
+			})();
+		</script>
+		<div id="root"></div>
+		<script type="module" src="/src/app/main.tsx"></script>
+	</body>
+</html>

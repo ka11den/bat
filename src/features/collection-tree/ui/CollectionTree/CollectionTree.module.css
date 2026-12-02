@@ -1,0 +1,319 @@
+.tree {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex: 1;
+	padding: 10px 0 16px;
+}
+
+.treeCollapsed {
+	align-items: stretch;
+	gap: 6px;
+}
+
+.rootDropZone {
+	flex: 1;
+	min-height: 36px;
+}
+
+.createFolderDashedBtn {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	height: var(--control-height);
+	padding: 0 10px;
+	border-radius: var(--radius-sm);
+	background-color: transparent;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--text-muted);
+	transition:
+		background-color var(--transition-fast),
+		color var(--transition-fast);
+}
+
+.createFolderDashedCollapsed {
+	padding: 0;
+}
+
+.dashedSvg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	overflow: visible;
+}
+
+.dashedSvg rect {
+	fill: none;
+	stroke: var(--border-strong);
+	stroke-width: 1;
+	stroke-dasharray: 5 4;
+	stroke-dashoffset: 0;
+	transition: stroke var(--transition-fast);
+}
+
+.createFolderDashedBtn:hover {
+	background-color: var(--hover);
+	color: var(--text-main);
+}
+
+.createFolderDashedBtn:hover .dashedSvg rect {
+	stroke: var(--text-muted);
+	animation: dashMarch 0.7s linear infinite;
+}
+
+@keyframes dashMarch {
+	to {
+		stroke-dashoffset: -18;
+	}
+}
+
+.headerRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 2px 4px 0 6px;
+}
+
+.header {
+	font-size: 11px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: var(--text-subtle);
+}
+
+.emptySearch {
+	padding: 14px 8px;
+	text-align: center;
+	font-size: 12px;
+	color: var(--text-subtle);
+}
+
+.list,
+.children {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.branch {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.folderRow {
+	position: relative;
+	display: flex;
+	align-items: center;
+	border-radius: var(--radius-sm);
+	transition:
+		background-color var(--transition-fast),
+		opacity var(--transition-fast),
+		box-shadow var(--transition-fast);
+}
+
+.folderRow:hover,
+.folderRow.contextActive {
+	background-color: var(--hover);
+}
+
+.folderBtn {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: 1;
+	min-width: 0;
+	height: var(--control-height);
+	padding-right: 4px;
+	border-radius: var(--radius-sm);
+	text-align: left;
+	color: var(--text-muted);
+	transition: color var(--transition-fast);
+}
+
+.folderBtnCollapsed {
+	justify-content: center;
+	padding: 0;
+	height: 38px;
+}
+
+.childrenCollapsed {
+	position: relative;
+	padding-top: 2px;
+}
+
+.folderRow:hover .folderBtn,
+.folderRow.contextActive .folderBtn {
+	color: var(--text-main);
+}
+
+.folderActionBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--control-height);
+	height: var(--control-height);
+	border-radius: var(--radius-sm);
+	color: var(--text-muted);
+	opacity: 0;
+	flex-shrink: 0;
+	transition:
+		opacity var(--transition-fast),
+		background-color var(--transition-fast),
+		color var(--transition-fast);
+}
+
+.folderRow:hover .folderActionBtn,
+.folderActionBtn:focus-visible {
+	opacity: 1;
+}
+
+.folderActionBtn:hover {
+	background-color: var(--bg-elevated);
+	color: var(--text-main);
+}
+
+.chevron {
+	flex-shrink: 0;
+	color: var(--text-subtle);
+	transition: transform var(--transition-fast);
+}
+
+.chevronExpanded {
+	transform: rotate(90deg);
+}
+
+.folderIcon {
+	flex-shrink: 0;
+	color: var(--text-muted);
+}
+
+.folderName {
+	font-size: 12px;
+	font-weight: 500;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.requestBtn {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	height: var(--control-height);
+	padding-right: 8px;
+	border-radius: var(--radius-sm);
+	text-align: left;
+	transition:
+		background-color var(--transition-fast),
+		opacity var(--transition-fast),
+		box-shadow var(--transition-fast);
+}
+
+.requestBtnCollapsed {
+	justify-content: center;
+	height: 32px;
+	padding: 0 2px;
+}
+
+.requestBtnCollapsed.activeRequest {
+	box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.compactBadge {
+	min-width: 0;
+	width: 100%;
+	padding: 3px 2px;
+	font-size: 8.5px;
+	letter-spacing: 0;
+	overflow: hidden;
+	text-overflow: clip;
+}
+
+.requestBtn:hover,
+.requestBtn.contextActive {
+	background-color: var(--hover);
+}
+
+.requestBtn.activeRequest {
+	background-color: var(--active-bg);
+}
+
+.requestName {
+	font-size: 12px;
+	color: var(--text-muted);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	transition: color var(--transition-fast);
+}
+
+.requestBtn:hover .requestName,
+.requestBtn.activeRequest .requestName,
+.requestBtn.contextActive .requestName {
+	color: var(--text-main);
+}
+
+.renameForm {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	height: var(--control-height);
+	padding-right: 6px;
+}
+
+.renameInput {
+	flex: 1;
+	min-width: 0;
+	height: var(--control-height);
+	padding: 0 8px;
+	border-radius: 4px;
+	border: 1px solid var(--accent);
+	background-color: var(--bg);
+	font-size: 12px;
+	color: var(--text-main);
+}
+
+.draggingSource {
+	opacity: 0.4;
+}
+
+.dropBefore {
+	box-shadow: inset 0 2px 0 0 var(--accent);
+}
+
+.dropAfter {
+	box-shadow: inset 0 -2px 0 0 var(--accent);
+}
+
+.dropInside {
+	background-color: var(--accent-muted);
+	box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.dragGhost {
+	position: fixed;
+	z-index: 1400;
+	pointer-events: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 6px 10px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border-strong);
+	background-color: var(--bg-elevated);
+	color: var(--text-main);
+	font-size: 12px;
+	font-weight: 500;
+	box-shadow: var(--shadow-menu);
+}

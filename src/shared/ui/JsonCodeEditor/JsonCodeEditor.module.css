@@ -1,0 +1,139 @@
+.wrapper {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	width: 100%;
+	min-width: 0;
+	min-height: 220px;
+	border-radius: var(--radius-sm);
+	background-color: transparent;
+	overflow: hidden;
+}
+
+.host {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	width: 100%;
+	min-width: 0;
+	min-height: 0;
+}
+
+.host :global(.cm-editor) {
+	flex: 1;
+	width: 100%;
+	min-height: 220px;
+	background-color: var(--bg);
+	color: var(--text-main);
+	font-family: var(--font-mono);
+	font-size: 12.5px;
+	line-height: 1.6;
+}
+
+.host :global(.cm-editor.cm-focused) {
+	outline: none;
+}
+
+.host :global(.cm-scroller) {
+	flex: 1;
+	overflow: auto;
+	font-family: var(--font-mono);
+	padding: 8px 0;
+}
+
+.host :global(.cm-gutters) {
+	background-color: var(--bg);
+	color: var(--text-subtle);
+	border-right: 1px solid var(--border);
+	padding-left: 4px;
+	user-select: none;
+}
+
+.host :global(.cm-lineNumbers .cm-gutterElement) {
+	min-width: 28px;
+	padding: 0 8px 0 4px;
+	font-size: 11px;
+}
+
+.host :global(.cm-gutter-lint) {
+	width: 16px;
+}
+
+.host :global(.cm-activeLine) {
+	background-color: var(--surface-tint);
+}
+
+.host :global(.cm-activeLineGutter) {
+	background-color: var(--surface-tint);
+	color: var(--text-muted);
+}
+
+.host :global(.cm-content) {
+	padding: 0 8px;
+	caret-color: var(--accent);
+}
+
+.host :global(.cm-cursor),
+.host :global(.cm-dropCursor) {
+	border-left: 1.5px solid var(--accent);
+}
+
+.host :global(.cm-selectionBackground),
+.host :global(.cm-editor.cm-focused .cm-selectionBackground),
+.host :global(.cm-content ::selection) {
+	background-color: var(--accent-muted);
+}
+
+.host :global(.cm-matchingBracket) {
+	background-color: var(--accent-muted);
+	color: var(--text-main);
+	outline: 1px solid var(--border-strong);
+	border-radius: 2px;
+}
+
+.host :global(.cm-placeholder) {
+	color: var(--text-subtle);
+}
+
+.host :global(.cm-lintRange-error) {
+	background-image: none;
+	text-decoration: wavy underline var(--method-delete);
+	text-decoration-skip-ink: none;
+	text-underline-offset: 3px;
+	background-color: rgba(239, 68, 68, 0.12);
+	border-radius: 2px;
+}
+
+.host :global(.cm-lint-marker-error) {
+	content: '';
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--method-delete);
+}
+
+.host :global(.cm-tooltip) {
+	border: 1px solid var(--border-strong);
+	background-color: var(--bg-elevated);
+	color: var(--text-main);
+	border-radius: var(--radius-sm);
+	box-shadow: var(--shadow-menu);
+	font-family: var(--font-sans);
+	font-size: 12px;
+}
+
+.host :global(.cm-tooltip-lint) {
+	padding: 2px;
+}
+
+.host :global(.cm-diagnostic) {
+	padding: 5px 9px;
+	border-left: 3px solid var(--method-delete);
+	line-height: 1.45;
+}
+
+.host :global(.cm-diagnosticText) {
+	color: var(--text-main);
+}

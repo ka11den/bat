@@ -1,0 +1,221 @@
+name: Build Desktop Installers
+
+on:
+  push:
+    branches:
+      - main
+      - prod
+    tags:
+      - 'v*'
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: 'Create or update GitHub Release with installers'
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: >-
+    build-${{
+      github.event.release.tag_name && format('refs/tags/{0}', github.event.release.tag_name) || github.ref
+    }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.platform }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            os: ubuntu-22.04
+          - platform: windows
+            os: windows-latest
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install Linux system dependencies
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libgtk-3-dev \
+            libssl-dev \
+            file \
+            rpm
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Tauri bundle
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: 1
+        run: pnpm tauri build
+
+      - name: Collect installers
+        shell: bash
+        run: |
+          mkdir -p dist-artifacts
+          shopt -s nullglob
+          if [ "${{ matrix.platform }}" = "linux" ]; then
+            cp src-tauri/target/release/bundle/appimage/*.AppImage dist-artifacts/ || true
+            cp src-tauri/target/release/bundle/deb/*.deb dist-artifacts/ || true
+            cp src-tauri/target/release/bundle/rpm/*.rpm dist-artifacts/ || true
+            cp src-tauri/target/release/bat dist-artifacts/bat-linux-x86_64 || true
+          else
+            cp src-tauri/target/release/bundle/nsis/*.exe dist-artifacts/ || true
+            cp src-tauri/target/release/bundle/msi/*.msi dist-artifacts/ || true
+            cp src-tauri/target/release/bat.exe dist-artifacts/bat-windows-x86_64.exe || true
+          fi
+          ls -lh dist-artifacts/
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: bat-${{ matrix.platform }}
+          path: dist-artifacts/*
+          if-no-files-found: error
+
+  release:
+    name: Publish Release
+    needs: build
+    if: >-
+      github.event_name == 'release' ||
+      github.ref == 'refs/heads/main' ||
+      github.ref == 'refs/heads/prod' ||
+      startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'workflow_dispatch' && inputs.create_release)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Linux artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: bat-linux
+          path: release-assets
+
+      - name: Download Windows artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: bat-windows
+          path: release-assets
+
+      - name: List release assets
+        run: ls -lh release-assets/
+
+      - name: Create or update GitHub Release
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_NAME: ${{ github.event.release.name }}
+        run: |
+          TAG="test-latest"
+          TITLE="bat (Test Builds — Linux & Windows)"
+          PRERELEASE_FLAG="--prerelease"
+          IS_VERSIONED_RELEASE="false"
+
+          if [ "$EVENT_NAME" = "release" ]; then
+            TAG="$RELEASE_TAG"
+            TITLE="${RELEASE_NAME:-$TAG}"
+            PRERELEASE_FLAG=""
+            IS_VERSIONED_RELEASE="true"
+          elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            TITLE="bat ${GITHUB_REF_NAME}"
+            PRERELEASE_FLAG=""
+            IS_VERSIONED_RELEASE="true"
+          elif [ "${{ github.ref }}" = "refs/heads/prod" ]; then
+            TAG="prod-latest"
+            TITLE="bat prod (Latest)"
+            PRERELEASE_FLAG=""
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if [ "$IS_VERSIONED_RELEASE" != "true" ]; then
+              NOTES="Automated \`bat\` build for **Linux** (\`.AppImage\`, \`.deb\`, \`.rpm\`, binary) and **Windows** (\`.exe\` installer, \`.msi\`, portable \`.exe\`). Commit: \`${GITHUB_SHA::7}\`."
+              gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+            fi
+          elif [ "$IS_VERSIONED_RELEASE" = "true" ]; then
+            PREV_TAG=$(git tag --list 'v*' --sort=-v:refname | grep -Fxv "$TAG" | head -n 1 || true)
+            if [ -n "$PREV_TAG" ]; then
+              RANGE="${PREV_TAG}..${TAG}"
+            else
+              RANGE="$TAG"
+            fi
+
+            COMMITS=$(git log "$RANGE" --no-merges --pretty=format:"%s (%h)" || true)
+            FEATS=$(echo "$COMMITS" | grep -E '^feat(\([^)]+\))?:' | sed -E 's/^feat(\([^)]+\))?:\s*/- /' || true)
+            FIXES=$(echo "$COMMITS" | grep -E '^fix(\([^)]+\))?:' | sed -E 's/^fix(\([^)]+\))?:\s*/- /' || true)
+            OTHERS=$(echo "$COMMITS" | grep -Ev '^(feat|fix|chore|ci)(\([^)]+\))?:' | sed -E 's/^/- /' || true)
+
+            {
+              echo "## What's New in ${TAG}"
+              echo ""
+              if [ -n "$FEATS" ]; then
+                echo "### Features"
+                echo "$FEATS"
+                echo ""
+              fi
+              if [ -n "$FIXES" ]; then
+                echo "### Bug Fixes"
+                echo "$FIXES"
+                echo ""
+              fi
+              if [ -n "$OTHERS" ]; then
+                echo "### Other Changes"
+                echo "$OTHERS"
+                echo ""
+              fi
+              if [ -z "$FEATS$FIXES$OTHERS" ]; then
+                echo "Release build \`${TAG}\`."
+              fi
+            } > release-notes.md
+
+            gh release create "$TAG" --title "$TITLE" --notes-file release-notes.md $PRERELEASE_FLAG --target "${{ github.sha }}"
+          else
+            NOTES="Automated \`bat\` build for **Linux** (\`.AppImage\`, \`.deb\`, \`.rpm\`, binary) and **Windows** (\`.exe\` installer, \`.msi\`, portable \`.exe\`). Commit: \`${GITHUB_SHA::7}\`."
+            gh release create "$TAG" --title "$TITLE" --notes "$NOTES" $PRERELEASE_FLAG --target "${{ github.sha }}"
+          fi
+
+          gh release upload "$TAG" release-assets/* --clobber

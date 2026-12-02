@@ -1,0 +1,175 @@
+.wrap {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.modeTabs {
+	display: inline-flex;
+	align-self: flex-start;
+	gap: 4px;
+	padding: 3px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: var(--bg);
+}
+
+.modeTab {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: var(--control-height);
+	padding: 0 14px;
+	border-radius: 4px;
+	font-size: 12.5px;
+	font-weight: 500;
+	color: var(--text-muted);
+	transition:
+		background-color var(--transition-fast),
+		color var(--transition-fast);
+}
+
+.modeTab:hover {
+	color: var(--text-main);
+}
+
+.modeTabActive {
+	background-color: var(--active-bg);
+	color: var(--text-main);
+}
+
+.section {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.importTop {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.hint {
+	font-size: 12.5px;
+	color: var(--text-muted);
+	flex: 1;
+	min-width: 220px;
+}
+
+.codeArea {
+	width: 100%;
+	min-height: 220px;
+	max-height: 320px;
+	padding: 12px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: var(--bg);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--text-main);
+	resize: vertical;
+}
+
+.codeArea:focus {
+	border-color: var(--accent);
+}
+
+.codeArea::placeholder {
+	color: var(--text-subtle);
+}
+
+.statusBanner {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	border-radius: var(--radius-sm);
+	font-size: 12.5px;
+}
+
+.statusOk {
+	border: 1px solid rgba(34, 197, 94, 0.35);
+	background-color: rgba(34, 197, 94, 0.08);
+	color: var(--method-get);
+}
+
+.statusErr {
+	border: 1px solid rgba(239, 68, 68, 0.35);
+	background-color: rgba(239, 68, 68, 0.08);
+	color: var(--error-text);
+}
+
+.controlsRow {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.selectField {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	flex: 1;
+	min-width: 220px;
+}
+
+.label {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--text-muted);
+}
+
+.exportGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 12px;
+}
+
+.previewArea {
+	width: 100%;
+	min-height: 220px;
+	max-height: 300px;
+	margin: 0;
+	padding: 12px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: var(--bg);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--text-main);
+	overflow: auto;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.exportFooter {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+.fileLabel {
+	font-size: 12px;
+	color: var(--text-subtle);
+}
+
+.fileLabel code {
+	font-family: var(--font-mono);
+	color: var(--text-muted);
+}
+
+.actionButtons {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}

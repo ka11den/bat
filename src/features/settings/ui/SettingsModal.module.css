@@ -1,0 +1,301 @@
+.i {
+	width: 18px;
+	height: 18px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	display: block;
+}
+
+.pr {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 18px 0;
+	border-top: 1px solid var(--border);
+	font-size: 14px;
+	color: var(--text-main);
+}
+
+.lgb {
+	width: 100%;
+	text-align: left;
+}
+
+.lgv {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--text-muted);
+}
+
+.lgb > .lgv > svg {
+	transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lgb.open > .lgv > svg {
+	transform: rotate(90deg);
+}
+
+.lgf {
+	display: inline-flex;
+	align-items: center;
+}
+
+.fl {
+	width: 20px;
+	height: 14px;
+	border-radius: 2px;
+	flex: none;
+	display: block;
+	box-shadow: 0 0 0 1px var(--border-strong);
+}
+
+.tree {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tree.open {
+	grid-template-rows: 1fr;
+}
+
+.tree > div {
+	overflow: hidden;
+}
+
+.lgl {
+	padding-bottom: 8px;
+}
+
+.lgo {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	min-height: var(--control-height);
+	padding: 8px 12px;
+	border-radius: 6px;
+	font-size: 13.5px;
+	color: var(--text-muted);
+	transition:
+		background 0.2s,
+		color 0.2s;
+}
+
+.lgo:hover {
+	background: var(--hover);
+	color: var(--text-main);
+}
+
+.lgo.on {
+	color: var(--text-main);
+}
+
+.lgo > svg {
+	opacity: 0;
+	width: 14px;
+	height: 14px;
+	color: var(--accent);
+}
+
+.lgo.on > svg {
+	opacity: 1;
+}
+
+.lgt2 {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.thh {
+	border-top: 1px solid var(--border);
+	padding-top: 18px;
+	display: flex;
+	justify-content: space-between;
+	font-size: 14px;
+	color: var(--text-main);
+}
+
+.thc {
+	color: var(--text-muted);
+}
+
+.ths {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px 10px;
+	justify-content: flex-start;
+	margin-top: 20px;
+}
+
+.tho {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	width: calc(20% - 8px);
+	min-width: 54px;
+	font-size: 12px;
+	color: var(--text-muted);
+	transition: color 0.25s;
+}
+
+.tho.on,
+.tho:hover {
+	color: var(--text-main);
+}
+
+.sw2 {
+	width: 100%;
+	height: 28px;
+	border-radius: 8px;
+	border: 1px solid var(--border-strong);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	transition:
+		border-color 0.25s,
+		box-shadow 0.25s;
+}
+
+.tho.on .sw2 {
+	border-color: var(--accent);
+}
+
+.sw2 i {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	display: block;
+	flex: none;
+}
+
+.diskSection {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 20px;
+	padding-top: 18px;
+	border-top: 1px solid var(--border);
+}
+
+.diskHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 14px;
+	color: var(--text-main);
+}
+
+.diskBadge {
+	font-family: var(--font-mono);
+	font-size: 11px;
+	color: var(--text-subtle);
+}
+
+.diskHint {
+	margin: 0;
+	font-size: 12.5px;
+	color: var(--text-muted);
+}
+
+.diskToggleRow {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	font-size: 12.5px;
+	line-height: 1.4;
+	color: var(--text-muted);
+}
+
+.diskRow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.diskInput {
+	flex: 1;
+	min-width: 0;
+	height: var(--control-height);
+	padding: 0 12px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: var(--bg);
+	font-family: var(--font-mono);
+	font-size: 12px;
+	color: var(--text-main);
+}
+
+.diskInput:focus {
+	border-color: var(--accent);
+}
+
+.diskApplyRow {
+	display: flex;
+	justify-content: flex-end;
+}
+
+.diskBottomRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.formatSwitch {
+	display: inline-flex;
+	gap: 3px;
+	padding: 2px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: var(--bg);
+}
+
+.formatBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 28px;
+	padding: 0 12px;
+	border-radius: 4px;
+	font-family: var(--font-mono);
+	font-size: 11.5px;
+	font-weight: 500;
+	color: var(--text-muted);
+	transition:
+		background-color var(--transition-fast),
+		color var(--transition-fast);
+}
+
+.formatBtn:hover {
+	color: var(--text-main);
+}
+
+.formatBtnActive {
+	background-color: var(--active-bg);
+	color: var(--text-main);
+}
+
+.diskActions {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.diskError {
+	padding: 8px 10px;
+	border-radius: var(--radius-sm);
+	border: 1px solid rgba(239, 68, 68, 0.35);
+	background-color: rgba(239, 68, 68, 0.1);
+	font-size: 12px;
+	color: var(--error-text);
+}

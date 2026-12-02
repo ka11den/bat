@@ -1,0 +1,68 @@
+.badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	padding: 1px 5px;
+	border-radius: 4px;
+	font-family: var(--font-mono);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	flex-shrink: 0;
+}
+
+.get {
+	color: var(--method-get);
+	background-color: rgba(34, 197, 94, 0.12);
+}
+
+.post {
+	color: var(--method-post);
+	background-color: rgba(245, 158, 11, 0.12);
+}
+
+.put {
+	color: var(--method-put);
+	background-color: rgba(59, 130, 246, 0.12);
+}
+
+.patch {
+	color: var(--method-patch);
+	background-color: rgba(168, 85, 247, 0.12);
+}
+
+.delete {
+	color: var(--method-delete);
+	background-color: rgba(239, 68, 68, 0.12);
+}
+
+.head {
+	color: var(--method-head);
+	background-color: rgba(20, 184, 166, 0.12);
+}
+
+.options {
+	color: var(--method-options);
+	background-color: rgba(100, 116, 139, 0.14);
+}
+
+.gql {
+	color: var(--method-gql);
+	background-color: rgba(236, 72, 153, 0.12);
+}
+
+.ws {
+	color: var(--method-ws);
+	background-color: rgba(6, 182, 212, 0.12);
+}
+
+.sse {
+	color: var(--method-sse);
+	background-color: rgba(16, 185, 129, 0.12);
+}
+
+.grpc {
+	color: var(--method-grpc);
+	background-color: rgba(129, 140, 248, 0.14);
+}

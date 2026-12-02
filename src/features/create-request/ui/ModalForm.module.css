@@ -1,0 +1,113 @@
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.label {
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--text-muted);
+}
+
+.row {
+	display: flex;
+	gap: 8px;
+}
+
+.input {
+	width: 100%;
+	height: var(--control-height);
+	padding: 0 12px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: var(--bg-surface);
+	color: var(--text-main);
+	font-size: 13px;
+	transition: border-color var(--transition-fast);
+}
+
+.input:focus {
+	border-color: var(--accent);
+}
+
+.methodSelect {
+	width: 112px;
+	flex-shrink: 0;
+}
+
+.methodTrigger,
+.methodOption {
+	font-family: var(--font-mono);
+	font-weight: 700;
+	font-size: 12px;
+}
+
+.method_get {
+	color: var(--method-get);
+}
+
+.method_post {
+	color: var(--method-post);
+}
+
+.method_put {
+	color: var(--method-put);
+}
+
+.method_patch {
+	color: var(--method-patch);
+}
+
+.method_delete {
+	color: var(--method-delete);
+}
+
+.method_head {
+	color: var(--method-head);
+}
+
+.method_options {
+	color: var(--method-options);
+}
+
+.method_gql {
+	color: var(--method-gql);
+}
+
+.method_ws {
+	color: var(--method-ws);
+}
+
+.method_sse {
+	color: var(--method-sse);
+}
+
+.method_grpc {
+	color: var(--method-grpc);
+}
+
+.inlineToggle {
+	align-self: flex-start;
+	font-size: 12px;
+	color: var(--accent);
+	padding: 2px 0;
+}
+
+.inlineToggle:hover {
+	color: var(--accent-hover);
+	text-decoration: underline;
+}
+
+.actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 8px;
+	padding-top: 4px;
+}

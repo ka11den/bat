@@ -1,0 +1,36 @@
+.wrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.root {
+	min-width: 136px;
+	max-width: 220px;
+}
+
+.trigger {
+	font-weight: 500;
+}
+
+.addBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--control-height);
+	height: var(--control-height);
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: var(--bg-surface);
+	color: var(--text-muted);
+	transition:
+		border-color var(--transition-fast),
+		background-color var(--transition-fast),
+		color var(--transition-fast);
+}
+
+.addBtn:hover {
+	border-color: var(--border-strong);
+	background-color: var(--bg-elevated);
+	color: var(--text-main);
+}
