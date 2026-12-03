@@ -2,6 +2,8 @@
   "name": "bat",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
+  "author": "ka11den",
   "type": "module",
   "scripts": {
     "dev": "vite",

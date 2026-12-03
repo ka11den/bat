@@ -64,3 +64,7 @@ pnpm build
 # Build native desktop installers (.AppImage/.deb/.rpm or .exe/.msi)
 pnpm tauri build
 ```
+
+## License
+
+[MIT](LICENSE) © 2026 [ka11den](https://github.com/ka11den)

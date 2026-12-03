@@ -3,6 +3,7 @@ name = "bat"
 version = "0.1.0"
 description = "bat — Desktop API Client"
 authors = ["ka11den"]
+license = "MIT"
 edition = "2024"
 
 [lib]
