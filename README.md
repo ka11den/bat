@@ -16,6 +16,10 @@
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-4B5563?style=flat-square" alt="Linux and Windows" />
 </p>
 
+<p align="center">
+  <img src="assets/screenshots/workspace.png" alt="bat split workspace with collection sidebar and formatted JSON response" width="100%" />
+</p>
+
 ## Features
 
 - **Multi-Protocol Support** — HTTP/HTTPS (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`), **GraphQL**, **WebSocket**, **Server-Sent Events (SSE)**, and **gRPC** (`.proto` schema parsing & service method invocation).
@@ -25,6 +29,12 @@
 - **Collections & Disk Storage** — Nested folders, drag-and-drop reordering, quick search, optional local JSON/YAML workspace sync, and **Import / Export** for JSON/YAML collections, OpenAPI specs, and cURL commands.
 - **Environments, Cookie Jar & History** — `{{variable}}` interpolation with base URL switching, built-in Cookie Jar, and request execution history.
 - **Themes** — `Dark`, `VScode`, `Terminal`, `Light`, and `Vesper`.
+
+## Screenshots
+
+| Compact Sidebar & JSON Body Editor | Settings, Themes & Disk Storage |
+| --- | --- |
+| ![Compact sidebar and JSON request body editor](assets/screenshots/request-editor.png) | ![Settings modal with themes and disk storage](assets/screenshots/settings.png) |
 
 ## Tech Stack
 
