@@ -17,7 +17,11 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/workspace.png" alt="bat split workspace with collection sidebar and formatted JSON response" width="100%" />
+  <img src="assets/screenshots/response-search.png" alt="Get Posts request with the second of five title matches highlighted in a sample JSON response" width="100%" />
+</p>
+
+<p align="center">
+  <a href="#screenshots">Explore the interface</a> · <a href="https://github.com/ka11den/bat/releases/latest">Download bat</a>
 </p>
 
 ## Features
@@ -35,9 +39,68 @@
 
 ## Screenshots
 
-| Compact Sidebar & JSON Body Editor | Settings, Themes & Disk Storage |
+### Customize your workspace
+
+**Settings** now has five sections. Choose your theme, panel layout and animations in **Interface**. Switch between six languages in **Language**, or choose a local JSON or YAML workspace in **Storage**.
+
+![Interface settings with six theme choices, two panel layouts and an animations switch](assets/screenshots/settings-interface.png)
+
+| Hotkeys | HTTP & Network |
 | --- | --- |
-| ![Compact sidebar and JSON request body editor](assets/screenshots/request-editor.png) | ![Settings modal with themes and disk storage](assets/screenshots/settings.png) |
+| Remap six shortcuts, clear a binding or restore the defaults. | Set the timeout, redirect limit, proxy and TLS verification policy. |
+| ![Keyboard shortcuts for sending, saving, searching and navigating](assets/screenshots/settings-hotkeys.png) | ![HTTP defaults with a 30-second timeout, ten redirects and certificate verification enabled](assets/screenshots/settings-network.png) |
+
+<details>
+<summary>View the full desktop screenshots for Interface, Hotkeys and HTTP &amp; Network</summary>
+
+**Interface**
+
+![Interface settings over the request editor](assets/screenshots/settings-interface-full.png)
+
+**Hotkeys**
+
+![Hotkeys settings over the request editor](assets/screenshots/settings-hotkeys-full.png)
+
+**HTTP & Network**
+
+![HTTP and network settings over the request editor](assets/screenshots/settings-network-full.png)
+
+</details>
+
+### Test a collection
+
+Right-click a folder, choose **Request Testing**, select the requests to check and click **Run Tests**. The runner uses your active environment and sends real requests, including writes and deletes.
+
+<table>
+  <tr>
+    <td width="35%"><img src="assets/screenshots/testing-menu.png" alt="Request Testing highlighted in the collection folder menu" width="100%" /></td>
+    <td width="65%"><img src="assets/screenshots/testing-results.png" alt="Run Tests button and four completed checks with three passes and one latency failure" width="100%" /></td>
+  </tr>
+</table>
+
+In this example with simulated responses, **Update Post #1** returned `200 OK` but took 313 ms. The runner flagged it because the limit was 250 ms.
+
+<details>
+<summary>View the full desktop screenshot of the test setup</summary>
+
+![Request Testing with seven selected requests, status and latency controls, iterations, delay and the Run Tests button](assets/screenshots/testing-setup-full.png)
+
+</details>
+
+### Find a request and copy its code
+
+Press **Ctrl+K** to find a saved request. Open it and click **Code** to generate a snippet in one of seven formats.
+
+| Command Palette | Code Snippets |
+| --- | --- |
+| ![Command Palette filtered to requests matching post](assets/screenshots/command-palette.png) | ![JavaScript fetch example for Create Post with the Copy button](assets/screenshots/code-snippets.png) |
+
+<details>
+<summary>View the JSON body editor with the sidebar collapsed</summary>
+
+![Compact sidebar and JSON request body editor](assets/screenshots/request-editor.png)
+
+</details>
 
 ## Tech Stack
 
