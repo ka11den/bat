@@ -22,13 +22,16 @@
 
 ## Features
 
-- **Multi-Protocol Support** — HTTP/HTTPS (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`), **GraphQL**, **WebSocket**, **Server-Sent Events (SSE)**, and **gRPC** (`.proto` schema parsing & service method invocation).
-- **Split Workspace** — Side-by-side request editor and response viewer, plus a collapsible sidebar with compact folder icons and color-coded method badges.
-- **Response Inspector** — Auto-detected & selectable response formats (`JSON`, `XML`, `HTML`, `JavaScript`, `Text`), `Pretty` / `Raw` / sandboxed HTML `Preview` modes, syntax highlighting, headers table, and a distraction-free fullscreen code viewer.
-- **Full Request Authoring** — URL-synced query parameters, custom & auto-generated headers, CodeMirror JSON editor with live linting and formatting, `form-urlencoded` & `multipart/form-data` (with file uploads), and authentication (`Bearer`, `Basic`, `API Key`, `OAuth 2.0`).
+- **Request testing** — Run selected requests from a folder, repeat a suite, check status and latency, and inspect failures.
+- **Code generation** — Copy requests as cURL, fetch, Axios, Python, Go, Rust or HTTPie.
+- **Command palette** — Press `Ctrl+K` to jump to requests, environments, pages and themes. Customize shortcuts in Settings.
+- **Multi-Protocol Support** — HTTP/HTTPS (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS`), **GraphQL**, **WebSocket**, **Server-Sent Events (SSE)**, and **gRPC** (`.proto` imports, reflection, unary and streaming calls).
+- **Split Workspace** — Side-by-side or stacked request and response panels, plus a collapsible sidebar with compact folder icons and color-coded method badges.
+- **Response Inspector** — Auto-detected & selectable response formats (`JSON`, `XML`, `HTML`, `JavaScript`, `Text`), `Pretty` / `Raw` / sandboxed HTML `Preview` modes, syntax highlighting, headers table, response search, file downloads, image and PDF previews, and a fullscreen code viewer.
+- **Full Request Authoring** — URL-synced query parameters, custom & auto-generated headers, CodeMirror JSON editor with live linting and formatting, `form-urlencoded` & `multipart/form-data` (with file uploads), and authentication (`Bearer`, `Basic`, `API Key`, `OAuth 2.0`, `AWS SigV4`, `Digest`).
 - **Collections & Disk Storage** — Nested folders, drag-and-drop reordering, quick search, optional local JSON/YAML workspace sync, and **Import / Export** for JSON/YAML collections, OpenAPI specs, and cURL commands.
 - **Environments, Cookie Jar & History** — `{{variable}}` interpolation with base URL switching, built-in Cookie Jar, and request execution history.
-- **Themes** — `Dark`, `VScode`, `Terminal`, `Light`, and `Vesper`.
+- **Themes** — `System`, `Dark`, `VScode`, `Terminal`, `Light`, and `Vesper`.
 
 ## Screenshots
 

@@ -1,18 +1,15 @@
 import {
-	useEffect,
-	useRef,
 	type ChangeEvent,
 	type InputHTMLAttributes,
 	type ReactNode,
+	useEffect,
+	useRef,
 } from 'react'
 
 import cn from 'classnames'
 import styles from './Checkbox.module.css'
 
-export interface CheckboxProps extends Omit<
-	InputHTMLAttributes<HTMLInputElement>,
-	'type' | 'size' | 'onChange'
-> {
+type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'size' | 'onChange'> & {
 	checked?: boolean
 	indeterminate?: boolean
 	size?: 'sm' | 'md'
@@ -34,7 +31,7 @@ export function Checkbox({
 	className,
 	boxClassName,
 	...rest
-}: CheckboxProps) {
+}: Props) {
 	const inputRef = useRef<HTMLInputElement | null>(null)
 
 	useEffect(() => {
@@ -82,7 +79,7 @@ export function Checkbox({
 				aria-hidden='true'
 			>
 				{indeterminate ? (
-					<svg className={styles.icon} viewBox='0 0 16 16' fill='none'>
+					<svg aria-hidden='true' className={styles.icon} viewBox='0 0 16 16' fill='none'>
 						<line
 							x1='3.5'
 							y1='8'
@@ -94,7 +91,7 @@ export function Checkbox({
 						/>
 					</svg>
 				) : (
-					<svg className={styles.icon} viewBox='0 0 16 16' fill='none'>
+					<svg aria-hidden='true' className={styles.icon} viewBox='0 0 16 16' fill='none'>
 						<polyline
 							points='3.5 8.2 6.6 11.3 12.5 4.8'
 							stroke='currentColor'

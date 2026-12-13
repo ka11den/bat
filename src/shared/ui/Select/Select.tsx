@@ -1,4 +1,7 @@
 import {
+	type KeyboardEvent,
+	type MouseEvent,
+	type ReactNode,
 	useCallback,
 	useEffect,
 	useId,
@@ -6,18 +9,16 @@ import {
 	useMemo,
 	useRef,
 	useState,
-	type KeyboardEvent,
-	type MouseEvent,
-	type ReactNode,
 } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from '@/shared/config'
 import { Icon } from '../Icon/Icon'
+import { setLayoutVariables } from '../layoutVariables'
 
 import cn from 'classnames'
 import styles from './Select.module.css'
 
-export interface SelectOption<T extends string = string> {
+export type SelectOption<T extends string = string> = {
 	value: T
 	label: string
 	disabled?: boolean
@@ -27,7 +28,7 @@ export interface SelectOption<T extends string = string> {
 	indent?: number
 }
 
-export interface SelectProps<T extends string = string> {
+type Props<T extends string = string> = {
 	value: T
 	options: ReadonlyArray<SelectOption<T>>
 	onChange: (value: T) => void
@@ -50,16 +51,6 @@ export interface SelectProps<T extends string = string> {
 	'aria-label'?: string
 	'aria-labelledby'?: string
 	title?: string
-}
-
-interface MenuPosition {
-	top?: number
-	bottom?: number
-	left: number
-	minWidth: number
-	maxWidth: number
-	maxHeight: number
-	placement: 'bottom' | 'top'
 }
 
 const VIEWPORT_PADDING = 8
@@ -89,7 +80,7 @@ export function Select<T extends string = string>({
 	'aria-label': ariaLabel,
 	'aria-labelledby': ariaLabelledBy,
 	title,
-}: SelectProps<T>) {
+}: Props<T>) {
 	const { t } = useTranslation()
 	const resolvedPlaceholder = placeholder ?? t.common.selectPlaceholder
 	const generatedId = useId()
@@ -101,7 +92,6 @@ export function Select<T extends string = string>({
 
 	const [isOpen, setIsOpen] = useState(false)
 	const [highlightedIndex, setHighlightedIndex] = useState(-1)
-	const [menuPosition, setMenuPosition] = useState<MenuPosition | null>(null)
 
 	const selectedIndex = useMemo(
 		() => options.findIndex((option) => option.value === value),
@@ -140,14 +130,15 @@ export function Select<T extends string = string>({
 
 	const updateMenuPosition = useCallback(() => {
 		const trigger = triggerRef.current
-		if (!trigger) return
+		const menu = menuRef.current
+
+		if (!trigger || !menu) return
 
 		const rect = trigger.getBoundingClientRect()
 		const viewportWidth = window.innerWidth
 		const viewportHeight = window.innerHeight
 
-		const spaceBelow =
-			viewportHeight - rect.bottom - VIEWPORT_PADDING - MENU_GAP
+		const spaceBelow = viewportHeight - rect.bottom - VIEWPORT_PADDING - MENU_GAP
 		const spaceAbove = rect.top - VIEWPORT_PADDING - MENU_GAP
 		const estimatedHeight = Math.min(MAX_MENU_HEIGHT, options.length * 34 + 10)
 
@@ -155,48 +146,41 @@ export function Select<T extends string = string>({
 			spaceBelow < estimatedHeight && spaceAbove > spaceBelow ? 'top' : 'bottom'
 
 		const availableVertical = placement === 'bottom' ? spaceBelow : spaceAbove
-		const maxHeight = Math.max(
-			110,
-			Math.min(MAX_MENU_HEIGHT, availableVertical),
-		)
+		const maxHeight = Math.max(110, Math.min(MAX_MENU_HEIGHT, availableVertical))
 
 		const desiredMinWidth = matchTriggerWidth
 			? rect.width
 			: Math.max(rect.width, minMenuWidth ?? 0)
-		const maxAllowedWidth = Math.max(
-			rect.width,
-			viewportWidth - VIEWPORT_PADDING * 2,
-		)
+		const maxAllowedWidth = Math.max(rect.width, viewportWidth - VIEWPORT_PADDING * 2)
 		const minWidth = Math.min(desiredMinWidth, maxAllowedWidth)
-		const maxWidth = matchTriggerWidth
-			? rect.width
-			: Math.min(320, maxAllowedWidth)
-		const measuredWidth =
-			menuRef.current?.getBoundingClientRect().width ?? minWidth
+		const maxWidth = matchTriggerWidth ? rect.width : Math.min(320, maxAllowedWidth)
+		menu.dataset.placement = placement
+		setLayoutVariables(menu, {
+			'--menu-anchor':
+				placement === 'bottom'
+					? rect.bottom + MENU_GAP
+					: viewportHeight - rect.top + MENU_GAP,
+			'--menu-min-width': minWidth,
+			'--menu-max-width': maxWidth,
+			'--menu-max-height': maxHeight,
+		})
+		const measuredWidth = menu.offsetWidth
 		const effectiveWidth = Math.max(minWidth, Math.min(measuredWidth, maxWidth))
 
 		let left = align === 'right' ? rect.right - effectiveWidth : rect.left
+
 		if (left + effectiveWidth > viewportWidth - VIEWPORT_PADDING) {
 			left = viewportWidth - VIEWPORT_PADDING - effectiveWidth
 		}
+
 		left = Math.max(VIEWPORT_PADDING, left)
 
-		setMenuPosition({
-			top: placement === 'bottom' ? rect.bottom + MENU_GAP : undefined,
-			bottom:
-				placement === 'top' ? viewportHeight - rect.top + MENU_GAP : undefined,
-			left,
-			minWidth,
-			maxWidth,
-			maxHeight,
-			placement,
-		})
+		setLayoutVariables(menu, { '--menu-x': left })
 	}, [align, matchTriggerWidth, minMenuWidth, options.length])
 
 	const openMenu = useCallback(
 		(initialHighlight?: number) => {
 			if (disabled || options.length === 0) return
-			updateMenuPosition()
 			const targetIndex =
 				initialHighlight ??
 				(selectedIndex >= 0 && !options[selectedIndex]?.disabled
@@ -205,13 +189,7 @@ export function Select<T extends string = string>({
 			setHighlightedIndex(targetIndex)
 			setIsOpen(true)
 		},
-		[
-			disabled,
-			findEdgeEnabledIndex,
-			options,
-			selectedIndex,
-			updateMenuPosition,
-		],
+		[disabled, findEdgeEnabledIndex, options, selectedIndex],
 	)
 
 	const closeMenu = useCallback((restoreFocus = false) => {
@@ -243,9 +221,11 @@ export function Select<T extends string = string>({
 
 		const handlePointerDown = (event: PointerEvent) => {
 			const target = event.target as Node | null
+
 			if (!target) return
 			if (triggerRef.current?.contains(target)) return
 			if (menuRef.current?.contains(target)) return
+
 			closeMenu(false)
 		}
 
@@ -284,12 +264,15 @@ export function Select<T extends string = string>({
 
 	useEffect(() => {
 		if (!isOpen || highlightedIndex < 0) return
+
 		optionRefs.current[highlightedIndex]?.scrollIntoView({ block: 'nearest' })
 	}, [highlightedIndex, isOpen])
 
 	const handleTriggerClick = (event: MouseEvent<HTMLButtonElement>) => {
 		event.preventDefault()
+
 		if (disabled) return
+
 		if (isOpen) {
 			closeMenu(false)
 		} else {
@@ -362,22 +345,13 @@ export function Select<T extends string = string>({
 				break
 			}
 			default: {
-				if (
-					event.key.length === 1 &&
-					!event.ctrlKey &&
-					!event.metaKey &&
-					!event.altKey
-				) {
+				if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
 					const query = event.key.toLowerCase()
 					const start = highlightedIndex >= 0 ? highlightedIndex : selectedIndex
 					for (let step = 1; step <= options.length; step++) {
 						const idx = (start + step + options.length) % options.length
 						const opt = options[idx]
-						if (
-							opt &&
-							!opt.disabled &&
-							opt.label.toLowerCase().startsWith(query)
-						) {
+						if (opt && !opt.disabled && opt.label.toLowerCase().startsWith(query)) {
 							if (!isOpen) {
 								onChange(opt.value)
 							} else {
@@ -395,21 +369,11 @@ export function Select<T extends string = string>({
 		leading ??
 		selectedOption?.leading ??
 		(selectedOption?.color ? (
-			<span
-				className={styles.dot}
-				style={{ backgroundColor: selectedOption.color }}
-				aria-hidden='true'
-			/>
+			<Icon name='dot' className={styles.dot} fill={selectedOption.color} />
 		) : null)
 
 	return (
-		<div
-			className={cn(
-				styles.root,
-				{ [styles.fullWidth]: fullWidth },
-				className,
-			)}
-		>
+		<div className={cn(styles.root, { [styles.fullWidth]: fullWidth }, className)}>
 			<button
 				ref={triggerRef}
 				id={id}
@@ -442,14 +406,10 @@ export function Select<T extends string = string>({
 				onKeyDown={handleKeyDown}
 			>
 				{renderValue ? (
-					<span className={styles.valueSlot}>
-						{renderValue(selectedOption)}
-					</span>
+					<span className={styles.valueSlot}>{renderValue(selectedOption)}</span>
 				) : (
 					<span className={styles.valueWrap}>
-						{triggerLeading && (
-							<span className={styles.leading}>{triggerLeading}</span>
-						)}
+						{triggerLeading && <span className={styles.leading}>{triggerLeading}</span>}
 						<span className={styles.valueText}>
 							{selectedOption ? selectedOption.label : resolvedPlaceholder}
 						</span>
@@ -465,29 +425,15 @@ export function Select<T extends string = string>({
 			</button>
 
 			{isOpen &&
-				menuPosition &&
 				createPortal(
 					<div
 						ref={menuRef}
 						id={listboxId}
 						role='listbox'
 						aria-label={ariaLabel}
-						className={cn(
-							styles.menu,
-							menuPosition.placement === 'top'
-								? styles.menuTop
-								: styles.menuBottom,
-							menuClassName,
-						)}
-						style={{
-							top: menuPosition.top,
-							bottom: menuPosition.bottom,
-							left: menuPosition.left,
-							minWidth: menuPosition.minWidth,
-							maxWidth: menuPosition.maxWidth,
-							maxHeight: menuPosition.maxHeight,
-						}}
+						className={cn(styles.menu, menuClassName)}
 						onClick={(event) => event.stopPropagation()}
+						onKeyDown={(event) => event.stopPropagation()}
 						onMouseDown={(event) => event.preventDefault()}
 					>
 						{options.map((option, index) => {
@@ -497,11 +443,7 @@ export function Select<T extends string = string>({
 							const optionLeading =
 								option.leading ??
 								(option.color ? (
-									<span
-										className={styles.dot}
-										style={{ backgroundColor: option.color }}
-										aria-hidden='true'
-									/>
+									<Icon name='dot' className={styles.dot} fill={option.color} />
 								) : null)
 
 							return (
@@ -509,6 +451,9 @@ export function Select<T extends string = string>({
 									key={option.value}
 									ref={(el) => {
 										optionRefs.current[index] = el
+										setLayoutVariables(el, {
+											'--option-depth': Math.max(0, indent),
+										})
 									}}
 									id={`${listboxId}-opt-${index}`}
 									type='button'
@@ -520,11 +465,6 @@ export function Select<T extends string = string>({
 										[styles.optionHighlighted]: isHighlighted,
 										[styles.optionDisabled]: option.disabled,
 									})}
-									style={
-										indent > 0
-											? { paddingLeft: `${10 + indent * 14}px` }
-											: undefined
-									}
 									onMouseEnter={() => {
 										if (!option.disabled) {
 											setHighlightedIndex(index)
@@ -537,10 +477,7 @@ export function Select<T extends string = string>({
 									) : (
 										<span className={styles.optionContent}>
 											{indent > 0 && (
-												<span
-													className={styles.indentBranch}
-													aria-hidden='true'
-												>
+												<span className={styles.indentBranch} aria-hidden='true'>
 													↳
 												</span>
 											)}
@@ -548,9 +485,7 @@ export function Select<T extends string = string>({
 												<span className={styles.leading}>{optionLeading}</span>
 											)}
 											<span className={styles.optionLabels}>
-												<span className={styles.optionLabel}>
-													{option.label}
-												</span>
+												<span className={styles.optionLabel}>{option.label}</span>
 												{option.description && (
 													<span className={styles.optionDescription}>
 														{option.description}

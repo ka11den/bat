@@ -8,7 +8,7 @@ export function readStorageString(key: string): string | null {
 	}
 }
 
-export function writeStorageString(key: string, value: string): void {
+function writeStorageString(key: string, value: string): void {
 	try {
 		localStorage.setItem(key, value)
 	} catch (err) {
@@ -19,7 +19,7 @@ export function writeStorageString(key: string, value: string): void {
 export function readStorageJson<T>(
 	key: string,
 	fallback: T,
-	normalize?: (parsed: unknown) => T | null,
+	normalize: (parsed: unknown) => T | null,
 ): T {
 	const raw = readStorageString(key)
 
@@ -28,9 +28,7 @@ export function readStorageJson<T>(
 	try {
 		const parsed: unknown = JSON.parse(raw)
 
-		if (normalize) return normalize(parsed) ?? fallback
-
-		return parsed as T
+		return normalize(parsed) ?? fallback
 	} catch (err) {
 		console.warn(`[storage] Invalid JSON at key "${key}":`, err)
 
@@ -44,4 +42,16 @@ export function writeStorageJson(key: string, value: unknown): void {
 	} catch (err) {
 		console.warn(`[storage] Failed to save JSON at key "${key}":`, err)
 	}
+}
+
+export const storage = {
+	getItem: readStorageString,
+	setItem: writeStorageString,
+	removeItem(key: string) {
+		try {
+			localStorage.removeItem(key)
+		} catch (error) {
+			console.warn('[storage] Cannot remove', key, error)
+		}
+	},
 }

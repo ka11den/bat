@@ -2,7 +2,7 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 8px;
+	gap: var(--space-sm);
 	border-radius: var(--radius-sm);
 	font-weight: 500;
 	white-space: nowrap;
@@ -33,6 +33,10 @@
 	background-color: var(--accent);
 	color: var(--accent-fg);
 	font-weight: 600;
+}
+
+.primary:focus-visible {
+	outline-color: var(--accent-fg);
 }
 
 .primary:hover:not(:disabled) {

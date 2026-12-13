@@ -1,8 +1,10 @@
 .menu {
+	left: calc(var(--menu-x) * 1px);
+	top: calc(var(--menu-y) * 1px);
 	position: fixed;
 	z-index: 1300;
 	min-width: 196px;
-	padding: 4px;
+	padding: var(--space-xs);
 	border-radius: var(--radius-md);
 	border: 1px solid var(--border-strong);
 	background-color: var(--bg-elevated);
@@ -22,6 +24,7 @@
 }
 
 .divider {
+	border: 0;
 	height: 1px;
 	margin: 4px 6px;
 	background-color: var(--border);
@@ -44,7 +47,7 @@
 		color var(--transition-fast);
 }
 
-.item:hover:not(:disabled) {
+.item:hover:where(:not(:disabled)) {
 	background-color: var(--hover);
 	color: var(--text-main);
 }

@@ -1,15 +1,17 @@
 import React, { useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
-import { invoke, isTauri } from '@tauri-apps/api/core'
 import { RouterProvider } from 'react-router'
-import { applyTheme, loadStoredTheme } from '@/shared/config'
-import { AppProviders } from './providers/appProviders'
-import { appRouter } from './router/appRouter'
+import { initCollectionWorkspaceSync } from '@/features/Settings'
+import { showMainWindow } from '@/shared/api'
+import { bindDocumentSettings } from '@/shared/config'
+import { Toaster } from '@/shared/ui'
+import { appRouter } from './Router/appRouter'
 
-import '@/shared/styles/tokens.css'
 import '@/shared/styles/global.css'
 
-applyTheme(loadStoredTheme())
+const unbindSettings = bindDocumentSettings()
+if (import.meta.hot) import.meta.hot.dispose(unbindSettings)
+void initCollectionWorkspaceSync()
 
 function Root() {
 	useEffect(() => {
@@ -23,11 +25,9 @@ function Root() {
 		let removeTimer: number | null = null
 
 		const rafId = window.requestAnimationFrame(() => {
-			if (isTauri()) {
-				void invoke('show_main_window').catch((err) => {
-					console.warn('[window] Failed to show main window:', err)
-				})
-			}
+			void showMainWindow().catch((err) => {
+				console.warn('[window] Failed to show main window:', err)
+			})
 
 			if (!loader) return
 
@@ -47,13 +47,16 @@ function Root() {
 	}, [])
 
 	return (
-		<AppProviders>
+		<>
 			<RouterProvider router={appRouter} />
-		</AppProviders>
+			<Toaster />
+		</>
 	)
 }
 
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+const root = document.getElementById('root')
+if (!root) throw new Error('Missing React root')
+ReactDOM.createRoot(root).render(
 	<React.StrictMode>
 		<Root />
 	</React.StrictMode>,

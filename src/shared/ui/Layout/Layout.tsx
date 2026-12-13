@@ -3,19 +3,14 @@ import type { ReactNode } from 'react'
 import cn from 'classnames'
 import styles from './Layout.module.css'
 
-export interface LayoutProps {
+type Props = {
 	sidebar?: ReactNode
 	header?: ReactNode
 	isSidebarCollapsed?: boolean
 	children: ReactNode
 }
 
-export function Layout({
-	sidebar,
-	header,
-	isSidebarCollapsed = false,
-	children,
-}: LayoutProps) {
+export function Layout({ sidebar, header, isSidebarCollapsed = false, children }: Props) {
 	return (
 		<div
 			className={cn(styles.root, {

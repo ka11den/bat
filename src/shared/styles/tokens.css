@@ -22,9 +22,7 @@
 	/* Overlays & Shadows */
 	--backdrop: rgba(0, 0, 0, 0.72);
 	--shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.65);
-	--shadow-menu:
-		0 14px 36px rgba(0, 0, 0, 0.72),
-		0 0 0 1px rgba(255, 255, 255, 0.03);
+	--shadow-menu: 0 14px 36px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.03);
 	--surface-tint: rgba(255, 255, 255, 0.02);
 	--hover-subtle: rgba(255, 255, 255, 0.04);
 
@@ -54,6 +52,11 @@
 	--control-height: 40px;
 
 	/* Radii & Transitions */
+	--space-xs: 4px;
+	--space-sm: 8px;
+	--space-md: 12px;
+	--space-lg: 16px;
+	--space-xl: 24px;
 	--radius-sm: 6px;
 	--radius-md: 8px;
 	--ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -62,11 +65,9 @@
 
 	/* Typography */
 	--font-sans:
-		'Montserrat', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-		sans-serif;
+		'Montserrat', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 	--font-mono:
-		'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo,
-		monospace;
+		'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root[data-theme='vscode'] {
@@ -137,23 +138,9 @@
 
 	--backdrop: rgba(15, 23, 42, 0.35);
 	--shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.16);
-	--shadow-menu:
-		0 12px 32px rgba(0, 0, 0, 0.12),
-		0 0 0 1px rgba(0, 0, 0, 0.05);
+	--shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
 	--surface-tint: rgba(0, 0, 0, 0.025);
 	--hover-subtle: rgba(0, 0, 0, 0.04);
-
-	--method-get: #16a34a;
-	--method-post: #d97706;
-	--method-put: #2563eb;
-	--method-patch: #9333ea;
-	--method-delete: #dc2626;
-	--method-head: #0d9488;
-	--method-options: #475569;
-	--method-gql: #db2777;
-	--method-ws: #0891b2;
-	--method-sse: #059669;
-	--method-grpc: #4f46e5;
 
 	--tok-key: #2563eb;
 	--tok-string: #16a34a;
@@ -181,12 +168,18 @@
 
 	--backdrop: rgba(0, 0, 0, 0.35);
 	--shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.16);
-	--shadow-menu:
-		0 12px 32px rgba(0, 0, 0, 0.12),
-		0 0 0 1px rgba(0, 0, 0, 0.05);
+	--shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
 	--surface-tint: rgba(0, 0, 0, 0.025);
 	--hover-subtle: rgba(0, 0, 0, 0.04);
 
+	--tok-key: #c2410c;
+	--tok-string: #15803d;
+	--tok-number: #b45309;
+	--tok-bool: #6d28d9;
+}
+
+:root[data-theme='light'],
+:root[data-theme='vesper'] {
 	--method-get: #16a34a;
 	--method-post: #d97706;
 	--method-put: #2563eb;
@@ -198,9 +191,4 @@
 	--method-ws: #0891b2;
 	--method-sse: #059669;
 	--method-grpc: #4f46e5;
-
-	--tok-key: #c2410c;
-	--tok-string: #15803d;
-	--tok-number: #b45309;
-	--tok-bool: #6d28d9;
 }

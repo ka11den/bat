@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import cn from 'classnames'
 import styles from './Button.module.css'
 
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 	variant?: 'primary' | 'ghost' | 'outline'
 	size?: 'sm' | 'md'
 	fullWidth?: boolean
@@ -19,7 +19,7 @@ export function Button({
 	className,
 	type = 'button',
 	...rest
-}: ButtonProps) {
+}: Props) {
 	return (
 		<button
 			type={type}

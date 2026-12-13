@@ -104,14 +104,16 @@ pub async fn oauth_wait_for_callback(
 
             if raw_target.starts_with("/favicon.ico") {
                 let _ = stream
-                    .write_all(b"HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 0\r\n\r\n")
+                    .write_all(
+                        b"HTTP/1.1 404 Not Found\r\nConnection: close\r\nContent-Length: 0\r\n\r\n",
+                    )
                     .await;
                 continue;
             }
 
             let full_url = format!("http://127.0.0.1:{port}{raw_target}");
-            let parsed = reqwest::Url::parse(&full_url)
-                .map_err(|e| format!("Invalid callback URL: {e}"))?;
+            let parsed =
+                reqwest::Url::parse(&full_url).map_err(|e| format!("Invalid callback URL: {e}"))?;
 
             let mut code = None;
             let mut returned_state = None;

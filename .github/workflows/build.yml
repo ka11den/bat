@@ -81,10 +81,18 @@ jobs:
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Check frontend
+        run: pnpm check
+
       - name: Build Tauri bundle
         env:
           APPIMAGE_EXTRACT_AND_RUN: 1
         run: pnpm tauri build
+
+      - name: Test native client
+        if: matrix.platform == 'linux'
+        working-directory: src-tauri
+        run: cargo test --release --locked --lib
 
       - name: Collect installers
         shell: bash
@@ -92,14 +100,14 @@ jobs:
           mkdir -p dist-artifacts
           shopt -s nullglob
           if [ "${{ matrix.platform }}" = "linux" ]; then
-            cp src-tauri/target/release/bundle/appimage/*.AppImage dist-artifacts/ || true
-            cp src-tauri/target/release/bundle/deb/*.deb dist-artifacts/ || true
-            cp src-tauri/target/release/bundle/rpm/*.rpm dist-artifacts/ || true
-            cp src-tauri/target/release/bat dist-artifacts/bat-linux-x86_64 || true
+            cp src-tauri/target/release/bundle/appimage/*.AppImage dist-artifacts/
+            cp src-tauri/target/release/bundle/deb/*.deb dist-artifacts/
+            cp src-tauri/target/release/bundle/rpm/*.rpm dist-artifacts/
+            cp src-tauri/target/release/bat dist-artifacts/bat-linux-x86_64
           else
-            cp src-tauri/target/release/bundle/nsis/*.exe dist-artifacts/ || true
-            cp src-tauri/target/release/bundle/msi/*.msi dist-artifacts/ || true
-            cp src-tauri/target/release/bat.exe dist-artifacts/bat-windows-x86_64.exe || true
+            cp src-tauri/target/release/bundle/nsis/*.exe dist-artifacts/
+            cp src-tauri/target/release/bundle/msi/*.msi dist-artifacts/
+            cp src-tauri/target/release/bat.exe dist-artifacts/bat-windows-x86_64.exe
           fi
           ls -lh dist-artifacts/
 
@@ -212,7 +220,8 @@ jobs:
               fi
             } > release-notes.md
 
-            gh release create "$TAG" --title "$TITLE" --notes-file release-notes.md $PRERELEASE_FLAG --target "${{ github.sha }}"
+            gh release create "$TAG" --title "$TITLE" --notes-file release-notes.md --verify-tag release-assets/*
+            exit 0
           else
             NOTES="Automated \`bat\` build for **Linux** (\`.AppImage\`, \`.deb\`, \`.rpm\`, binary) and **Windows** (\`.exe\` installer, \`.msi\`, portable \`.exe\`). Commit: \`${GITHUB_SHA::7}\`."
             gh release create "$TAG" --title "$TITLE" --notes "$NOTES" $PRERELEASE_FLAG --target "${{ github.sha }}"

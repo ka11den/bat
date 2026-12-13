@@ -1,0 +1,354 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.controlsGrid {
+	display: grid;
+	grid-template-columns: 1.45fr 1.1fr 0.85fr 1fr auto;
+	align-items: end;
+	gap: 10px;
+}
+
+.controlField .statusTrigger {
+	background-color: transparent;
+}
+
+@media (max-width: 740px) {
+	.controlsGrid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.runButton {
+		grid-column: 1 / -1;
+		justify-self: end;
+	}
+}
+
+.controlField {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+}
+
+.controlLabel {
+	font-size: 11.5px;
+	color: var(--text-muted);
+}
+
+.controlInput {
+	width: 100%;
+	min-width: 0;
+	height: var(--control-height);
+	padding: 0 10px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: transparent;
+	font-family: var(--font-mono);
+	font-size: 12px;
+	color: var(--text-main);
+	transition: border-color var(--transition-fast);
+}
+
+.controlInput::placeholder {
+	font-family: var(--font-sans);
+	color: var(--text-subtle);
+}
+
+.controlInput:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.selectorBox {
+	display: flex;
+	flex-direction: column;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--border);
+	background-color: var(--bg-surface);
+	overflow: hidden;
+}
+
+.selectorHeader {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 8px 12px;
+	border-bottom: 1px solid var(--border);
+	background-color: var(--bg-elevated);
+}
+
+.selectorCount {
+	font-family: var(--font-mono);
+	font-size: 11px;
+	color: var(--text-subtle);
+}
+
+.selectorList {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	max-height: 112px;
+	overflow: auto;
+	padding: 10px 12px;
+}
+
+.requestChip {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	max-width: 240px;
+	padding: 5px 9px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: var(--bg);
+	font-size: 12px;
+	color: var(--text-muted);
+	transition:
+		border-color var(--transition-fast),
+		background-color var(--transition-fast),
+		color var(--transition-fast);
+}
+
+.requestChip:hover:where(:not(:disabled)) {
+	border-color: var(--border-strong);
+	color: var(--text-main);
+}
+
+.requestChipSelected {
+	border-color: var(--accent);
+	background-color: var(--accent-muted);
+	color: var(--text-main);
+}
+
+.requestChip:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.requestChipName {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.summaryWrap {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-sm);
+}
+
+.summaryGrid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: var(--space-sm);
+}
+
+@media (max-width: 600px) {
+	.summaryGrid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.summaryCard {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 10px 12px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: var(--bg-surface);
+}
+
+.summaryLabel {
+	font-size: 11px;
+	color: var(--text-muted);
+}
+
+.summaryValue {
+	font-family: var(--font-mono);
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--text-main);
+}
+
+.summaryPass {
+	color: var(--method-get);
+}
+
+.summaryFail {
+	color: var(--method-delete);
+}
+
+.progressTrack {
+	--progress-color: var(--accent);
+	display: block;
+	width: 100%;
+	height: 4px;
+	border: 0;
+	appearance: none;
+	background: var(--bg-elevated);
+	border-radius: 999px;
+	overflow: hidden;
+}
+.progressFailed {
+	--progress-color: var(--method-delete);
+}
+.progressTrack::-webkit-progress-bar {
+	background: var(--bg-elevated);
+}
+.progressTrack::-webkit-progress-value {
+	background: var(--progress-color);
+	transition: width 0.2s ease;
+}
+.progressTrack::-moz-progress-bar {
+	background: var(--progress-color);
+}
+.resultsBox {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-height: 320px;
+	overflow: auto;
+}
+
+.emptyState {
+	padding: 28px 16px;
+	text-align: center;
+	border-radius: var(--radius-md);
+	border: 1px dashed var(--border-strong);
+	font-size: 12.5px;
+	color: var(--text-muted);
+}
+
+.resultRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-md);
+	width: 100%;
+	padding: 9px 12px;
+	border-radius: var(--radius-sm);
+	border: 1px solid var(--border);
+	background-color: var(--bg-surface);
+	text-align: left;
+	transition:
+		border-color var(--transition-fast),
+		background-color var(--transition-fast);
+}
+
+.resultRow:hover {
+	border-color: var(--border-strong);
+	background-color: var(--bg-elevated);
+}
+
+.resultLeft {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	min-width: 0;
+	flex: 1;
+}
+
+.resultInfo {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	flex: 1;
+}
+
+.resultTitleRow {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+
+.resultName {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--text-main);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.resultIter {
+	font-family: var(--font-mono);
+	font-size: 11px;
+	color: var(--text-subtle);
+	flex-shrink: 0;
+}
+
+.resultReason {
+	font-size: 11.5px;
+	color: var(--error-text);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.resultRight {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-shrink: 0;
+}
+
+.resultMeta {
+	font-family: var(--font-mono);
+	font-size: 11.5px;
+	color: var(--text-muted);
+}
+
+.passPill,
+.failPill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 42px;
+	padding: 2px 7px;
+	border-radius: 4px;
+	font-family: var(--font-mono);
+	font-size: 10.5px;
+	font-weight: 700;
+	flex-shrink: 0;
+}
+
+.passPill {
+	background-color: rgba(34, 197, 94, 0.14);
+	color: var(--method-get);
+}
+
+.failPill {
+	background-color: rgba(239, 68, 68, 0.14);
+	color: var(--method-delete);
+}
+
+.statusPill {
+	display: inline-flex;
+	align-items: center;
+	padding: 2px 7px;
+	border-radius: 4px;
+	font-family: var(--font-mono);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.statusOk {
+	background-color: rgba(34, 197, 94, 0.14);
+	color: var(--method-get);
+}
+
+.statusWarn {
+	background-color: rgba(245, 158, 11, 0.14);
+	color: var(--method-post);
+}
+
+.statusErr {
+	background-color: rgba(239, 68, 68, 0.14);
+	color: var(--method-delete);
+}

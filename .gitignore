@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+/.bat-workspace/
+/.bat-workspace-config.json
 *.local
 
 # Editor directories and files

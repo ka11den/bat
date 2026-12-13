@@ -1,0 +1,78 @@
+.badge {
+	background-color: var(--badge-background);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	padding: 1px 5px;
+	border-radius: 4px;
+	font-family: var(--font-mono);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	flex-shrink: 0;
+}
+
+.get {
+	color: var(--method-get);
+	--badge-background: rgba(34, 197, 94, 0.12);
+}
+
+.post {
+	color: var(--method-post);
+	--badge-background: rgba(245, 158, 11, 0.12);
+}
+
+.put {
+	color: var(--method-put);
+	--badge-background: rgba(59, 130, 246, 0.12);
+}
+
+.patch {
+	color: var(--method-patch);
+	--badge-background: rgba(168, 85, 247, 0.12);
+}
+
+.delete {
+	color: var(--method-delete);
+	--badge-background: rgba(239, 68, 68, 0.12);
+}
+
+.head {
+	color: var(--method-head);
+	--badge-background: rgba(20, 184, 166, 0.12);
+}
+
+.options {
+	color: var(--method-options);
+	--badge-background: rgba(100, 116, 139, 0.14);
+}
+
+.gql {
+	color: var(--method-gql);
+	--badge-background: rgba(236, 72, 153, 0.12);
+}
+
+.ws {
+	color: var(--method-ws);
+	--badge-background: rgba(6, 182, 212, 0.12);
+}
+
+.sse {
+	color: var(--method-sse);
+	--badge-background: rgba(16, 185, 129, 0.12);
+}
+
+.grpc {
+	color: var(--method-grpc);
+	--badge-background: rgba(129, 140, 248, 0.14);
+}
+
+.method {
+	font-family: var(--font-mono);
+	font-size: 12px;
+	font-weight: 700;
+}
+.embedded {
+	padding: 0 10px 0 12px;
+}

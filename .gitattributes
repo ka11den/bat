@@ -1,0 +1,2 @@
+# Keep formatted source files identical on Windows and Linux.
+* text=auto eol=lf

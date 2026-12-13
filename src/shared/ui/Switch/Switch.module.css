@@ -1,0 +1,51 @@
+.switch {
+	position: relative;
+	display: inline-block;
+	width: 35px;
+	height: 20px;
+}
+
+.switch input {
+	opacity: 0;
+	width: 0;
+	height: 0;
+}
+
+.slider {
+	position: absolute;
+	cursor: pointer;
+	inset: 0;
+	background-color: var(--bg-surface);
+	border-radius: var(--radius-md);
+	transition: 0.4s;
+}
+
+.slider::before {
+	content: '';
+	position: absolute;
+	left: 4px;
+	bottom: 4px;
+	height: 12px;
+	width: 12px;
+	background-color: white;
+	border-radius: 999px;
+	transition: 0.4s;
+}
+
+.disabled .slider {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+input:checked + .slider {
+	background-color: var(--accent);
+}
+
+input:focus-visible + .slider {
+	outline: 1px solid var(--text-main);
+	outline-offset: -1px;
+}
+
+input:checked + .slider::before {
+	transform: translateX(16px);
+}

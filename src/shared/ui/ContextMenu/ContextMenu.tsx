@@ -1,11 +1,12 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { Icon, type IconName } from '../Icon/Icon'
+import { setLayoutVariables } from '../layoutVariables'
 
 import cn from 'classnames'
 import styles from './ContextMenu.module.css'
 
-export interface ContextMenuItem {
+export type ContextMenuItem = {
 	id: string
 	label: string
 	icon?: IconName
@@ -15,7 +16,7 @@ export interface ContextMenuItem {
 	onSelect: () => void
 }
 
-export interface ContextMenuProps {
+type Props = {
 	isOpen: boolean
 	x: number
 	y: number
@@ -25,29 +26,19 @@ export interface ContextMenuProps {
 
 const VIEWPORT_PADDING = 8
 
-export function ContextMenu({
-	isOpen,
-	x,
-	y,
-	items,
-	onClose,
-}: ContextMenuProps) {
+export function ContextMenu({ isOpen, x, y, items, onClose }: Props) {
 	const menuRef = useRef<HTMLDivElement | null>(null)
-	const [coords, setCoords] = useState({ left: x, top: y })
 
 	useLayoutEffect(() => {
-		if (!isOpen) return
+		if (!isOpen || !items.length) return
 		const menu = menuRef.current
-		if (!menu) {
-			setCoords({ left: x, top: y })
-			return
-		}
+		if (!menu) return
 		const rect = menu.getBoundingClientRect()
 		const maxLeft = window.innerWidth - rect.width - VIEWPORT_PADDING
 		const maxTop = window.innerHeight - rect.height - VIEWPORT_PADDING
-		setCoords({
-			left: Math.max(VIEWPORT_PADDING, Math.min(x, maxLeft)),
-			top: Math.max(VIEWPORT_PADDING, Math.min(y, maxTop)),
+		setLayoutVariables(menu, {
+			'--menu-x': Math.max(VIEWPORT_PADDING, Math.min(x, maxLeft)),
+			'--menu-y': Math.max(VIEWPORT_PADDING, Math.min(y, maxTop)),
 		})
 	}, [isOpen, x, y, items.length])
 
@@ -93,14 +84,11 @@ export function ContextMenu({
 			ref={menuRef}
 			role='menu'
 			className={styles.menu}
-			style={{ left: coords.left, top: coords.top }}
 			onContextMenu={(event) => event.preventDefault()}
 		>
 			{items.map((item) => (
 				<div key={item.id}>
-					{item.dividerBefore && (
-						<div className={styles.divider} role='separator' />
-					)}
+					{item.dividerBefore && <hr className={styles.divider} />}
 					<button
 						type='button'
 						role='menuitem'
@@ -114,9 +102,7 @@ export function ContextMenu({
 							onClose()
 						}}
 					>
-						{item.icon && (
-							<Icon name={item.icon} size={14} className={styles.icon} />
-						)}
+						{item.icon && <Icon name={item.icon} size={14} className={styles.icon} />}
 						<span>{item.label}</span>
 					</button>
 				</div>

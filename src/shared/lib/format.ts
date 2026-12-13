@@ -1,4 +1,4 @@
-interface JsonValidationResult {
+type JsonValidationResult = {
 	formatted: string
 	valid: boolean
 	error?: string

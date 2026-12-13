@@ -44,6 +44,12 @@ button {
 	cursor: pointer;
 }
 
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+	-webkit-appearance: none;
+	appearance: none;
+}
+
 ul,
 ol {
 	list-style: none;
@@ -63,14 +69,36 @@ ol {
 	border-radius: 3px;
 }
 
-html.theme-transitioning *,
-html.theme-transitioning *::before,
-html.theme-transitioning *::after {
+html.theme-transitioning :is(#root, body) *,
+html.theme-transitioning :is(#root, body) *::before,
+html.theme-transitioning :is(#root, body) *::after {
 	transition:
 		background-color 0.3s var(--ease-smooth),
 		color 0.3s var(--ease-smooth),
 		border-color 0.3s var(--ease-smooth),
 		box-shadow 0.3s var(--ease-smooth),
 		fill 0.3s var(--ease-smooth),
-		stroke 0.3s var(--ease-smooth) !important;
+		stroke 0.3s var(--ease-smooth);
+}
+
+html[data-animations='off'] :is(#root, body) *,
+html[data-animations='off'] :is(#root, body) *::before,
+html[data-animations='off'] :is(#root, body) *::after {
+	transition: none;
+	animation: none;
+	scroll-behavior: auto;
+}
+
+fieldset {
+	min-inline-size: 0;
+	border: 0;
+}
+
+:is(input, textarea, select):focus {
+	border-color: var(--accent);
+}
+
+:where(button, a, [tabindex='0']):focus-visible {
+	outline: 1px solid var(--accent);
+	outline-offset: -1px;
 }
