@@ -10,12 +10,12 @@
 		"build": "npm run typecheck && vite build",
 		"preview": "vite preview",
 		"tauri": "tauri",
-		"lint": "biome lint .",
+		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
-		"format": "biome format --write .",
-		"format:check": "biome format .",
+		"format": "prettier --write src \"*.ts\" \"*.json\" index.html .vscode/extensions.json .vscode/settings.json .prettierrc.json",
+		"format:check": "prettier --check src \"*.ts\" \"*.json\" index.html .vscode/extensions.json .vscode/settings.json .prettierrc.json",
 		"typecheck": "tsc --noEmit && tsc -p tsconfig.node.json --noEmit",
-		"check": "biome check . && npm run typecheck"
+		"check": "pnpm lint && pnpm format:check && pnpm typecheck"
 	},
 	"dependencies": {
 		"@codemirror/autocomplete": "^6.20.4",
@@ -42,6 +42,8 @@
 		"@types/react": "^19.3.3",
 		"@types/react-dom": "^19.3.0",
 		"@vitejs/plugin-react": "^6.0.2",
+		"lefthook": "2.3.3",
+		"prettier": "3.10.3",
 		"typescript": "~6.0.3",
 		"vite": "^8.0.16"
 	}

@@ -45,9 +45,9 @@
 
 ![Interface settings with six theme choices, two panel layouts and an animations switch](assets/screenshots/settings-interface.png)
 
-| Hotkeys | HTTP & Network |
-| --- | --- |
-| Remap six shortcuts, clear a binding or restore the defaults. | Set the timeout, redirect limit, proxy and TLS verification policy. |
+| Hotkeys                                                                                                      | HTTP & Network                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Remap six shortcuts, clear a binding or restore the defaults.                                                | Set the timeout, redirect limit, proxy and TLS verification policy.                                                                    |
 | ![Keyboard shortcuts for sending, saving, searching and navigating](assets/screenshots/settings-hotkeys.png) | ![HTTP defaults with a 30-second timeout, ten redirects and certificate verification enabled](assets/screenshots/settings-network.png) |
 
 <details>
@@ -91,8 +91,8 @@ In this example with simulated responses, **Update Post #1** returned `200 OK` b
 
 Press **Ctrl+K** to find a saved request. Open it and click **Code** to generate a snippet in one of seven formats.
 
-| Command Palette | Code Snippets |
-| --- | --- |
+| Command Palette                                                                               | Code Snippets                                                                                          |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | ![Command Palette filtered to requests matching post](assets/screenshots/command-palette.png) | ![JavaScript fetch example for Create Post with the Copy button](assets/screenshots/code-snippets.png) |
 
 <details>
@@ -130,6 +130,20 @@ pnpm dev
 # Run full Tauri desktop app in dev mode
 pnpm tauri dev
 ```
+
+### Frontend code quality
+
+After `pnpm install`, Lefthook runs Biome and Prettier on staged frontend files
+before each commit. Both checks are read-only. If a check fails, fix the files
+and stage the changes again. Run `pnpm exec lefthook install` to restore the hook.
+
+Install the recommended Biome and Prettier extensions in VS Code to format on save
+and organize TypeScript imports. Prettier reads `.prettierrc.json` for indentation,
+quotes and line wrapping. Biome reads `biome.json` for lint rules and import order.
+
+Run `pnpm lint:fix` to apply safe Biome fixes and organize imports, then
+`pnpm format` to format the frontend. Run `pnpm check` before pushing to check
+lint rules, import order, formatting and TypeScript types without editing files.
 
 ### Build
 

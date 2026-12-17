@@ -10,13 +10,7 @@ import {
 import { escapeShellSingleQuote, exportRequestToCurl } from './curlConverter'
 
 export type SnippetLanguage =
-	| 'curl'
-	| 'fetch'
-	| 'axios'
-	| 'python'
-	| 'go'
-	| 'rust'
-	| 'httpie'
+	'curl' | 'fetch' | 'axios' | 'python' | 'go' | 'rust' | 'httpie'
 
 export const SNIPPET_LANGUAGE_OPTIONS: Array<{
 	value: SnippetLanguage
@@ -226,9 +220,7 @@ export function generateCodeSnippet(params: {
 						`	body := strings.NewReader("${escapeDoubleQuote(bodyText)}")`,
 						`	req, err := http.NewRequest("${method}", "${escapeDoubleQuote(url)}", body)`,
 					]
-				: [
-						`	req, err := http.NewRequest("${method}", "${escapeDoubleQuote(url)}", nil)`,
-					]),
+				: [`	req, err := http.NewRequest("${method}", "${escapeDoubleQuote(url)}", nil)`]),
 			'	if err != nil {',
 			'		panic(err)',
 			'	}',

@@ -21,10 +21,5 @@ export type {
 	LanguageCode,
 	SplitDirectionMode,
 } from './settings.types'
-export {
-	readStorageJson,
-	readStorageString,
-	storage,
-	writeStorageJson,
-} from './storage'
+export { readStorageJson, readStorageString, storage, writeStorageJson } from './storage'
 export { THEME_OPTIONS } from './theme'

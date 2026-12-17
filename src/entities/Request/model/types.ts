@@ -10,14 +10,7 @@ import type { HttpMethod } from './http'
 export type { FormDataFieldType, HttpMethod, KeyValueItem }
 
 export type RequestBodyType =
-	| 'none'
-	| 'json'
-	| 'xml'
-	| 'yaml'
-	| 'text'
-	| 'form-urlencoded'
-	| 'form-data'
-	| 'binary'
+	'none' | 'json' | 'xml' | 'yaml' | 'text' | 'form-urlencoded' | 'form-data' | 'binary'
 
 type BinaryFilePayload = FileMetadata
 
@@ -43,13 +36,7 @@ export type RequestBody = {
 }
 
 export type RequestAuthType =
-	| 'none'
-	| 'bearer'
-	| 'basic'
-	| 'api-key'
-	| 'oauth2'
-	| 'aws-sigv4'
-	| 'digest'
+	'none' | 'bearer' | 'basic' | 'api-key' | 'oauth2' | 'aws-sigv4' | 'digest'
 
 export type OAuth2GrantType = 'client_credentials' | 'password' | 'authorization_code'
 

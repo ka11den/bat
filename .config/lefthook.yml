@@ -1,0 +1,17 @@
+glob_matcher: doublestar
+
+pre-commit:
+  parallel: true
+
+  jobs:
+    - name: biome
+      glob: &frontend
+        - 'src/**/*.{ts,tsx,js,jsx,css,json,html}'
+        - '*.{ts,json}'
+        - 'index.html'
+        - '.vscode/{extensions,settings}.json'
+      run: pnpm exec biome check {staged_files}
+
+    - name: prettier
+      glob: *frontend
+      run: pnpm exec prettier --check {staged_files}

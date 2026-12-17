@@ -23,12 +23,7 @@ import {
 
 type DetectedImportFormat = 'curl' | 'postman' | 'openapi' | 'bat'
 export type ExportFormat =
-	| 'curl'
-	| 'postman'
-	| 'openapi-json'
-	| 'openapi-yaml'
-	| 'bat-json'
-	| 'bat-yaml'
+	'curl' | 'postman' | 'openapi-json' | 'openapi-yaml' | 'bat-json' | 'bat-yaml'
 
 type ParsedImportResult = {
 	format: DetectedImportFormat

@@ -131,8 +131,7 @@ function mapSecurityToAuth(root: JsonRecord, op: JsonRecord): RequestAuth {
 	const securityList = (op.security ?? root.security) as JsonRecord[] | undefined
 	const components = root.components as JsonRecord | undefined
 	const schemes = (components?.securitySchemes ?? root.securityDefinitions) as
-		| JsonRecord
-		| undefined
+		JsonRecord | undefined
 
 	if (!Array.isArray(securityList) || securityList.length === 0 || !schemes) {
 		return createDefaultAuth()
@@ -176,8 +175,7 @@ function mapSecurityToAuth(root: JsonRecord, op: JsonRecord): RequestAuth {
 	if (scheme.type === 'oauth2') {
 		const flows = scheme.flows as JsonRecord | undefined
 		const authCode = (flows?.authorizationCode ?? flows?.implicit) as
-			| JsonRecord
-			| undefined
+			JsonRecord | undefined
 		const clientCreds = flows?.clientCredentials as JsonRecord | undefined
 		const passwordFlow = flows?.password as JsonRecord | undefined
 		const chosen = authCode ?? clientCreds ?? passwordFlow

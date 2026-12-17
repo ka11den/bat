@@ -52,9 +52,6 @@ export {
 	interpolateVariables,
 	parseQueryFromUrl,
 } from './model/url'
-export {
-	type AutoKeyValueRow,
-	KeyValueEditor,
-} from './ui/KeyValueEditor/KeyValueEditor'
+export { type AutoKeyValueRow, KeyValueEditor } from './ui/KeyValueEditor/KeyValueEditor'
 export { MethodBadge } from './ui/MethodBadge/MethodBadge'
 export { MethodSelect } from './ui/MethodSelect/MethodSelect'

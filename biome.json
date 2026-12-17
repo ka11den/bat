@@ -1,28 +1,22 @@
 {
 	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 	"files": {
-		"includes": ["src/**", "*.ts", "*.json", "index.html", ".vscode/extensions.json"]
+		"includes": [
+			"src/**",
+			"*.ts",
+			"*.json",
+			"index.html",
+			".vscode/extensions.json",
+			".vscode/settings.json",
+			".prettierrc.json"
+		]
 	},
 	"formatter": {
-		"enabled": true,
-		"indentStyle": "tab",
-		"lineWidth": 90
-	},
-	"javascript": {
-		"formatter": {
-			"quoteStyle": "single",
-			"jsxQuoteStyle": "single",
-			"semicolons": "asNeeded",
-			"trailingCommas": "all"
-		}
+		"enabled": false
 	},
 	"css": {
 		"parser": {
 			"cssModules": true
-		},
-		"formatter": {
-			"enabled": true,
-			"quoteStyle": "single"
 		}
 	},
 	"assist": {
@@ -63,11 +57,6 @@
 					}
 				}
 			}
-		}
-	},
-	"html": {
-		"formatter": {
-			"enabled": true
 		}
 	}
 }
